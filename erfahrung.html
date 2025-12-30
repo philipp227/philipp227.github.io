@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fähigkeiten</title>
+    <link rel="stylesheet" href="erfahrung.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="floating-letter">PS</div>
+
+<div class="particle p1"></div>
+<div class="particle p2"></div>
+<div class="particle p3"></div>
+<div class="particle p4"></div>
+<div class="particle p5"></div>
+<div class="particle p6"></div>
+<div class="particle p7"></div>
+<div class="particle p8"></div>
+<div class="particle p9"></div>
+<div class="particle p10"></div>
+
+<nav>
+    <a href="bewerbung.html">Home</a>
+    <a href="erfahrung.html" class="bar">Erfahrung</a>
+    <a href="ueber-mich.html">Über mich</a>
+</nav>
+
+<section class="timeline">
+    <h1>Meine Erfahrung</h1>
+
+   <div class="timeline-item">
+    <div class="timeline-dot"></div>
+    <div class="timeline-content">
+        <img src="HTML Logo.png" class="skill-icon">
+        <h2>HTML</h2>
+        <span class="timeline-time">ca. 1 Jahr</span>
+        <p>Solide Grundlagen in semantischem HTML, Strukturierung von Seiten und einfachen Formulare</p>
+    </div>
+</div>
+
+<div class="timeline-item">
+    <div class="timeline-dot"></div>
+    <div class="timeline-content">
+        <img src="CSS Logo.png" class="skill-icon">
+        <h2>CSS</h2>
+        <span class="timeline-time">ca. 1 Jahr</span>
+        <p>Layouts mit Flexbox, grundlegendes Responsive Design und eigene Styles wie auf dieser Seite</p>
+    </div>
+</div>
+
+<div class="timeline-item">
+    <div class="timeline-dot"></div>
+    <div class="timeline-content">
+        <img src="JavaScript Logo.png" class="skill-icon">
+        <h2>JavaScript</h2>
+        <span class="timeline-time">ca. 4 Monate</span>
+        <p>Einfache Interaktionen wie Animationen, Events, DOM-Manipulation und kleine Projekte</p>
+    </div>
+</div>
+</section>
+
+<script>
+const ps = document.querySelector('.floating-letter');
+
+document.addEventListener('mousemove', (e) => {
+    const cx = window.innerWidth / 2;
+    const cy = window.innerHeight / 2;
+
+    const dx = e.clientX - cx;
+    const dy = e.clientY - cy;
+
+    const moveX = -dx * 0.03;
+    const moveY = -dy * 0.03;
+    const rotation = dx * -0.01;
+
+    ps.style.transform = `
+        translate(calc(-50% + ${moveX}px), calc(-50% + ${moveY}px))
+        rotate(${rotation}deg)
+    `;
+});
+</script>
+</body>
+</html>

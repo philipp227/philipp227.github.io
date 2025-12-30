@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link rel="stylesheet" href="bewerbung.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@100..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="floating-letter">PS</div>
+
+<div class="particle p1"></div>
+<div class="particle p2"></div>
+<div class="particle p3"></div>
+<div class="particle p4"></div>
+<div class="particle p5"></div>
+<div class="particle p6"></div>
+<div class="particle p7"></div>
+<div class="particle p8"></div>
+<div class="particle p9"></div>
+<div class="particle p10"></div>
+
+<nav>
+    <a href="bewerbung.html" class="bar">Home</a>
+    <a href="erfahrung.html">Erfahrung</a>
+    <a href="ueber-mich.html">Über mich</a>
+</nav>
+
+<div class="vorstellung">
+    Hey, ich bin <br>
+    <div class="name-typewriter">
+        <span id="name"></span><span class="cursor">|</span>
+    </div>
+    Willkommen zu meiner Bewerbungsseite <br>
+    als Fachinformatiker für Anwendungsentwicklung
+</div>
+
+<script>
+const nameText = "Philipp Szarzec";
+let i = 0;
+
+function typeWriter() {
+    if (i < nameText.length) {
+        document.getElementById("name").innerHTML += nameText.charAt(i);
+        i++;
+        setTimeout(typeWriter, 90);
+    }
+}
+window.onload = typeWriter;
+
+const ps = document.querySelector('.floating-letter');
+
+document.addEventListener('mousemove', (e) => {
+    const cx = window.innerWidth / 2;
+    const cy = window.innerHeight / 2;
+
+    const dx = e.clientX - cx;
+    const dy = e.clientY - cy;
+
+    const moveX = -dx * 0.03;
+    const moveY = -dy * 0.03;
+    const rotation = dx * -0.01;
+
+    ps.style.transform = `
+        translate(calc(-50% + ${moveX}px), calc(-50% + ${moveY}px))
+        rotate(${rotation}deg)
+    `;
+});
+</script>
+
+</body>
+</html>

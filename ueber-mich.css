@@ -1,0 +1,180 @@
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.particle {
+    position: fixed;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,60,60,0.30), transparent 75%);
+    filter: blur(45px);
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.75;
+}
+
+@keyframes floatA {
+    0% { transform: translate(0,0) scale(1); }
+    20% { transform: translate(120px,-90px) scale(1.3); }
+    40% { transform: translate(-100px,60px) scale(1.1); }
+    60% { transform: translate(80px,140px) scale(1.35); }
+    80% { transform: translate(-60px,-40px) scale(0.9); }
+    100% { transform: translate(0,0) scale(1.2); }
+}
+
+@keyframes floatB {
+    0% { transform: translate(0,0) scale(1); }
+    25% { transform: translate(-150px,80px) scale(1.4); }
+    50% { transform: translate(100px,-120px) scale(1.2); }
+    75% { transform: translate(40px,100px) scale(0.95); }
+    100% { transform: translate(0,0) scale(1.3); }
+}
+
+@keyframes floatC {
+    0% { transform: translate(0,0) scale(1); }
+    30% { transform: translate(160px,40px) scale(1.45); }
+    60% { transform: translate(-140px,120px) scale(1.1); }
+    100% { transform: translate(0,0) scale(1.25); }
+}
+
+.p1 { width: 320px; height: 320px; top: 120px; left: 180px; animation: floatA 22s infinite ease-in-out; }
+.p2 { width: 260px; height: 260px; top: 350px; left: 80px; animation: floatB 18s infinite ease-in-out; }
+.p3 { width: 380px; height: 380px; top: 260px; right: 160px; animation: floatC 26s infinite ease-in-out; }
+.p4 { width: 210px; height: 210px; top: 80px; right: 40px; animation: floatB 20s infinite ease-in-out; }
+.p5 { width: 300px; height: 300px; bottom: 160px; left: 260px; animation: floatA 25s infinite ease-in-out; }
+.p6 { width: 250px; height: 250px; top: 500px; right: 100px; animation: floatA 19s infinite ease-in-out; }
+.p7 { width: 200px; height: 200px; bottom: 260px; right: 240px; animation: floatC 21s infinite ease-in-out; }
+.p8 { width: 350px; height: 350px; top: 150px; left: 450px; animation: floatB 17s infinite ease-in-out; }
+.p9 { width: 270px; height: 270px; bottom: 120px; left: 100px; animation: floatC 23s infinite ease-in-out; }
+.p10 { width: 400px; height: 400px; top: 380px; right: 450px; animation: floatA 30s infinite ease-in-out; }
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #000;
+    color: #eee;
+    font-family: "Science Gothic", sans-serif;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    left: -120px;
+    top: 150px;
+    background: radial-gradient(circle, rgba(255,80,80,0.20), transparent 70%);
+    filter: blur(50px);
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    left: 40px;
+    top: 0;
+    width: 2px;
+    height: 100vh;
+    background: rgba(255,120,120,0.3);
+}
+
+nav {
+    display: flex;
+    gap: 2rem;
+    padding: 25px 60px;
+    font-size: 1.1rem;
+}
+
+nav a {
+    position: relative;
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.25s;
+    opacity: 0;
+    animation: fadeIn 0.8s ease-out forwards;
+    animation-delay: 0.2s;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 2px;
+    background-color: #ff8585;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease-out;
+}
+
+nav a:hover {
+    color: #ff9a9a;
+}
+
+nav a:hover::after {
+    transform: scaleX(1);
+}
+
+nav a.bar {
+    color: #ff6d6d;
+    font-weight: 400;
+}
+
+nav a.bar::after {
+    transform: scaleX(1);
+    background-color: #ff6d6d;
+}
+
+.about {
+    width: min(900px, 100% - 120px);
+    margin: 80px auto;
+    color: #ffc0c0;
+    animation: fadeIn 1s ease-out forwards;
+}
+
+.about h1 {
+    font-size: 2.4rem;
+    margin-bottom: 30px;
+}
+
+.about-text {
+    border-radius: 18px;
+    border: 1px solid rgba(255,120,120,0.25);
+    padding: 22px 24px;
+    background: rgba(10,10,10,0.85);
+    box-shadow: 0 0 25px rgba(0,0,0,0.6);
+    margin-bottom: 30px;
+}
+
+.about-text p {
+    margin: 0 0 14px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #f3dede;
+}
+
+.about-text p:last-child {
+    margin-bottom: 0;
+}
+
+.kontaktbox {
+    border-radius: 18px;
+    border: 1px solid rgba(255,120,120,0.25);
+    padding: 16px 20px;
+    background: rgba(10,10,10,0.9);
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+    max-width: 400px;
+}
+
+.kontaktbox h4 {
+    margin: 0 0 6px;
+    font-size: 1.1rem;
+    color: #ff9a9a;
+}
+
+.kontaktbox p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #f3dede;
+}
